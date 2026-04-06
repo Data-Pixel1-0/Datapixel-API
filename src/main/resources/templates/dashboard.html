@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>DATA PIXEL - Dashboard</title>
+    <style>
+        body { background-color: #0d0d0d; color: #00ffcc; font-family: 'Courier New', monospace; text-align: center; padding-top: 100px; }
+        .container { border: 2px solid #00ffcc; display: inline-block; padding: 50px; box-shadow: 0 0 20px #00ffcc; }
+        h1 { letter-spacing: 5px; }
+        .user-info { color: white; margin-top: 20px; font-size: 18px; }
+        a { color: #ff4444; text-decoration: none; display: block; margin-top: 30px; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>SISTEMA ONLINE</h1>
+    <div class="user-info">
+        <p>Bienvenido, <span th:text="${session.usuarioLogueado.username}">Usuario</span></p>
+        <p>Rol: <span th:text="${session.usuarioLogueado.rol}">Rol</span></p>
+    </div>
+    <a href="/login">CERRAR SESIÓN</a>
+</div>
+</body>
+</html>

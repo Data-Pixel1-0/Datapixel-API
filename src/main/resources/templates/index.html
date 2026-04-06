@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>DATA PIXEL - LOGIN</title>
+    <style>
+        body { background-color: #0a0a0a; color: #00ffcc; font-family: 'Courier New', monospace; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .login-card { border: 2px solid #00ffcc; padding: 40px; width: 320px; box-shadow: 0 0 20px #00ffcc; text-align: center; background: #111; }
+        h2 { letter-spacing: 5px; margin-bottom: 20px; }
+        .form-group { text-align: left; margin-bottom: 15px; }
+        label { display: block; font-size: 12px; margin-bottom: 5px; }
+        input { width: 100%; padding: 10px; background: #000; border: 1px solid #00ffcc; color: #00ffcc; box-sizing: border-box; outline: none; }
+        button { width: 100%; padding: 12px; background: #00ffcc; border: none; color: #000; cursor: pointer; font-weight: bold; margin-top: 15px; }
+        .error-box { color: red; border: 1px solid red; padding: 5px; margin-bottom: 15px; font-size: 12px; }
+        .links { margin-top: 20px; display: flex; justify-content: space-between; font-size: 10px; }
+        a { color: #00ffcc; text-decoration: none; border-bottom: 1px solid transparent; }
+        a:hover { border-bottom: 1px solid #00ffcc; }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <h2>DATA PIXEL</h2>
+
+    <div th:if="${error}" class="error-box" th:text="${error}"></div>
+
+    <form action="login" method="post">
+        <div class="form-group">
+            <label>USUARIO</label>
+            <input type="text" name="usuario" required autocomplete="off">
+        </div>
+
+        <div class="form-group">
+            <label>CONTRASEÑA</label>
+            <input type="password" name="clave" required>
+        </div>
+
+        <button type="submit">INICIAR SESIÓN</button>
+    </form>
+
+    <div class="links">
+        <a href="/recuperar">¿Olvidó la Clave?</a>
+        <a href="/registro">Registrar Nuevo Usuario</a>
+    </div>
+</div>
+
+</body>
+</html>
