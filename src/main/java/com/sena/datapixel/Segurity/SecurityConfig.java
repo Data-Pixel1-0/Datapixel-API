@@ -1,12 +1,10 @@
-package com.sena.datapixel.security;
+package com.sena.datapixel.Segurity;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.web.SecurityContextHolderFilter;
 import org.springframework.security.web.SecurityFilterChain;
-
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
@@ -14,17 +12,17 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                .csrf(csrf -> csrf.disable()) // Deshabilitar para que dejen registrar desde el front
+                .csrf(csrf -> csrf.disable()) // Deshabilitar CSRF para pruebas
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/", "/login", "/registro", "/registrar", "/css/**", "/js/**").permitAll()
-                        .anyRequest().authenticated() // Todo lo demás pide login
+                        .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
-                        .loginPage("/") // Tu index es el login
+                        .loginPage("/login") // Asegúrate de que esta ruta coincida con tu controlador
+                        .defaultSuccessUrl("/dashboard", true) // Opcional: a donde va tras loguearse
                         .permitAll()
                 )
                 .logout(logout -> logout.permitAll());
 
         return http.build();
     }
-}
