@@ -1,9 +1,11 @@
-package com.sena.datapixel.repository;
+package com.sena.datapixel;
 
 import com.sena.datapixel.model.Usuario;
+import com.sena.datapixel.repository.UsuarioRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 @DataJpaTest
